@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oynanabilir reklam örneği: Birleştir, kelime çıksın</title>
+<meta name="description" content="Kelime öğreten bir uygulama için oynanabilir reklam örneği. İki resmi birleştir, yeni bir kelime çıksın. Telefonda da bilgisayarda da oynanır.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Oynanabilir reklam örneği: Birleştir, kelime çıksın">
+<meta property="og:description" content="İki resmi birleştir, yeni bir kelime çıksın. Telefonda da bilgisayarda da oynanır.">
+<meta property="og:image" content="https://aykansanal.github.io/kelime/kapak.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="butter + fly = butterfly">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="simge.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="reklam.css">
+<style>
+:root{color-scheme:light dark;--murekkep:light-dark(#10263a,#eef8ff);--ters:light-dark(#fff,#10263a);--kart:light-dark(#fff,rgba(255,255,255,.1))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}
+body{margin:0;background:var(--g0);color:var(--murekkep);font:600 16px/1.5 Quicksand,"Varela Round",Nunito,system-ui,sans-serif;overflow-x:clip;
+  --g0:light-dark(#7ed3f4,#0c2a3a);--g1:light-dark(#98defa,#10364a);--g2:light-dark(#bdebfb,#17465e);--cubuk:#7ed3f4}
+body[data-s=de]{--g0:light-dark(#ffcf5c,#33270b);--g1:light-dark(#ffda80,#45350f);--g2:light-dark(#ffe7ac,#594515);--cubuk:#ffcf5c}
+body[data-s=ja]{--g0:light-dark(#ffb9c8,#3a1a25);--g1:light-dark(#ffcad6,#4c2331);--g2:light-dark(#ffdfe6,#602f3f);--cubuk:#ffb9c8}
+p,h1,h2,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--murekkep);outline-offset:3px}
+
+.sahne{position:relative;overflow:hidden;padding:clamp(16px,2.6vw,36px) max(5vw,16px) clamp(28px,4vw,52px)}
+.duzen{max-width:1120px;margin:auto;display:grid;gap:20px clamp(28px,5vw,72px);grid-template:"giris sag" auto "secim sag" 1fr/minmax(0,1fr) minmax(0,320px)}
+.giris,.secim{position:relative;z-index:1}.giris{grid-area:giris}.secim{grid-area:secim;align-self:end}
+.sag{grid-area:sag;position:relative;z-index:0}
+.sag::before,.sag::after{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:1040px;height:1040px;border-radius:50%;transform:translate(-50%,-50%);background:var(--g1)}
+.sag::after{width:690px;height:690px;background:var(--g2)}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,2.4vw,28px)}
+h1{line-height:1.05;font-size:44px}h1 svg{display:block;width:100%;height:clamp(96px,11.5vw,150px);overflow:visible}
+.giris>p{margin-top:16px;font-size:17px;max-width:32em}
+
+.grup{display:inline-flex;flex:none;background:var(--kart);border-radius:22px}
+.grup button{background:none;padding:0 16px;border-radius:22px}
+.grup [aria-pressed=true]{background:var(--murekkep);color:var(--ters)}
+.surum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.surum button{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:10px;align-items:center;text-align:start;padding:10px 12px;border-radius:20px;background:var(--kart);line-height:1.2}
+.surum svg{width:52px;height:52px;grid-row:span 2}
+.surum b{align-self:end}.surum small{align-self:start;font-size:14px;font-weight:600}
+.surum [aria-pressed=true]{background:var(--murekkep);color:var(--ters)}
+.sinav{margin-top:14px;min-height:6em}.sinav p{display:none}
+body[data-s=en] [data-n=en],body[data-s=de] [data-n=de],body[data-s=ja] [data-n=ja],body[data-s=kisa] [data-n=kisa]{display:block}
+.olcum{margin-top:14px}.olcum>p{font-weight:700}
+.olcum ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.olcum li{padding:4px 12px;border-radius:16px;font-size:14px;box-shadow:inset 0 0 0 2px var(--murekkep);opacity:.7}
+.olcum li.var{background:#e8440a;box-shadow:none;color:#fff;font-weight:700;opacity:1;font-size:15px}
+body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:block}.olcum>.yok{display:none;font-weight:600}
+
+.telefon{position:relative;margin:auto;padding:9px;border-radius:50px;background:linear-gradient(115deg,#3b5267,#10212f 22%,#0a1722 78%,#2c4154);box-shadow:inset 0 0 0 2px #51687c,0 26px 50px rgba(8,24,38,.34)}
+.telefon::before,.telefon::after{content:"";position:absolute;background:#1a2e3f;border-radius:3px}
+.telefon::before{right:-3px;top:27%;width:4px;height:74px}
+.telefon::after{left:-3px;top:20%;width:4px;height:48px;box-shadow:0 62px 0 #1a2e3f}
+.ekran{position:relative;isolation:isolate;overflow:hidden;border-radius:41px;aspect-ratio:390/844}
+.ekran::after{content:"";position:absolute;z-index:3;left:50%;top:13px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#0a1722;box-shadow:inset 0 0 0 3px #1c3040;pointer-events:none}
+.tus{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px -22px 0}
+.tus button{padding:0 13px;font-size:15px}
+.tus>button{background:var(--kart);border-radius:22px}
+.tus>[aria-pressed=true]{background:var(--murekkep);color:var(--ters)}
+.oyna,.kapat,.cevir{display:none}
+.bilgi{position:absolute;z-index:4;left:50%;top:34px;width:min(320px,calc(100% - 24px));transform:translateX(-50%);padding:14px;border-radius:20px;background:#fff;color:#10263a;box-shadow:0 8px 24px rgba(8,24,38,.3);font-size:15px;line-height:1.35}
+.bilgi button{display:block;margin-top:10px;width:100%;border-radius:22px;background:#10263a;color:#fff}
+.yan .duzen{grid-template:"giris" auto "sag" auto "secim" auto/minmax(0,1fr)}
+.yan .telefon::before,.yan .telefon::after{display:none}
+.yan .ekran{aspect-ratio:844/390}.yan .ekran::after{left:18px;top:50%;margin:-5px 0 0}
+.yan .bilgi{top:12px}
+
+.alt{background:light-dark(#10263a,#06141d);color:#eef8ff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.alt>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
+.alt h2~p:not(.sira){margin-top:10px;max-width:34em}
+.boy{margin-top:22px;display:grid;gap:14px}
+.boy li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.boy b small{font-size:14px;font-weight:600;opacity:.75;margin-inline-start:8px}
+.boy i{grid-column:1/-1;height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.boy i::before{content:"";display:block;height:100%;width:var(--y);min-width:2px;background:var(--cubuk)}
+.bak{margin-top:18px;display:grid;gap:10px}
+.bak li{padding-inline-start:32px;position:relative}
+.bak li::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:14px;border:solid var(--cubuk);border-width:0 3.5px 3.5px 0;border-radius:1px;transform:rotate(42deg)}
+.sira{margin-top:22px;padding:16px 18px;border-radius:20px;background:#ffd640;color:#10263a}
+.dip{grid-column:1/-1;font-size:14px;opacity:.8;max-width:60em}
+
+@media(max-width:959px){
+  .duzen{column-gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,284px)}
+  .surum button{grid-template-columns:38px minmax(0,1fr);column-gap:8px}
+  .surum svg{width:38px;height:38px;grid-row:auto}.surum b{align-self:center}.surum small{grid-column:1/-1;margin-top:4px}
+}
+@media(max-width:639px),(max-width:959px) and (max-height:500px){
+  .duzen,.yan .duzen{grid-template:"giris" auto "sag" auto "secim" auto/minmax(0,1fr)}
+  .alt>div{grid-template-columns:minmax(0,1fr)}
+  .telefon{padding:0;max-width:440px;border-radius:32px;background:none;box-shadow:0 14px 34px rgba(8,24,38,.24)}
+  .telefon::before,.telefon::after,.ekran::after{display:none}
+  .ekran,.yan .ekran{border-radius:32px;aspect-ratio:360/550}
+  .tus{display:none}
+  .cevir{display:block;margin-top:12px;text-align:center;font-size:15px}
+  .oyna{display:grid;place-items:end center;position:absolute;z-index:4;inset:0;width:100%;padding:0 0 15px;background:none}
+  .oyna>span{padding:8px 38px;border-radius:24px;background:#e8440a;color:#fff;font-size:20px;box-shadow:0 5px 0 #a82f05}
+  .tam{overflow:hidden}.tam .sag{z-index:9}
+  .tam .telefon{position:fixed;z-index:20;inset:0;max-width:none;border-radius:0}
+  .tam .ekran{height:100%;aspect-ratio:auto;border-radius:0}
+  .tam .oyna{display:none}
+  .tam .bilgi{top:12px;left:12px;transform:none;width:min(320px,calc(100% - 78px))}
+}
+.tam .kapat{display:block;position:absolute;z-index:5;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(16,38,58,.62);color:#fff;font-size:26px;line-height:1}
+@media(min-width:1040px){
+  .yan .duzen{grid-template:"giris sag" auto "secim sag" 1fr/minmax(0,1fr) minmax(0,1.5fr)}.yan .sag{align-self:center}
+}
+</style>
+<script>if (!/^tr/i.test(navigator.language || '')) document.documentElement.lang = 'en';</script>
+</head>
+<body data-s="en">
+<header class="sahne" id="sahne"><div class="duzen">
+  <div class="giris">
+    <div class="ust">
+      <span><span lang="tr">Oynanabilir reklam örneği</span><span lang="en">Playable ad sample</span></span>
+      <div class="grup" role="group" aria-label="Dil / Language"><button type="button" id="dil-tr">Türkçe</button><button type="button" id="dil-en">English</button></div>
+    </div>
+    <h1><span lang="tr">Birleştir,<br>kelime çıksın</span><span lang="en">Put them together,<br>get a new word</span></h1>
+    <p lang="tr">Kelime öğreten bir uygulamanın reklamı. İki resmi birleştirince yeni bir kelime çıkıyor: butter ile fly, butterfly oluyor.</p>
+    <p lang="en">An ad for a vocabulary app. Drag one picture onto another and a new word appears: butter and fly become butterfly.</p>
+  </div>
+
+  <div class="sag">
+    <div class="telefon" id="telefon"><div class="ekran">
+      <div id="oyun"></div>
+      <button type="button" class="oyna" id="oyna"><span><span lang="tr">Oyna</span><span lang="en">Play</span></span></button>
+      <div class="bilgi" id="bilgi" role="status" hidden>
+        <span lang="tr">Gerçek reklamda burada uygulamanın mağaza sayfası açılır.</span><span lang="en">In a live ad, this opens the app’s store page.</span>
+        <button type="button" id="yine"><span lang="tr">Baştan oyna</span><span lang="en">Play again</span></button>
+      </div>
+      <button type="button" class="kapat" id="kapat" aria-label="Kapat / Close">×</button>
+    </div></div>
+    <div class="tus">
+      <div class="grup yon" role="group" aria-label="Yön / Orientation"><button type="button" id="dikey" aria-pressed="true"><span lang="tr">Dikey</span><span lang="en">Portrait</span></button><button type="button" id="yatay" aria-pressed="false"><span lang="tr">Yatay</span><span lang="en">Landscape</span></button></div>
+      <button type="button" id="bastan"><span lang="tr">Baştan</span><span lang="en">Restart</span></button>
+      <button type="button" id="ses" aria-pressed="false"><span lang="tr">Sessiz</span><span lang="en">Mute</span></button>
+    </div>
+    <p class="cevir"><span lang="tr">Oynarken telefonu yan çevir, yatay hali açılır.</span><span lang="en">Turn your phone while playing to see the landscape layout.</span></p>
+  </div>
+
+  <div class="secim">
+    <div class="surum" id="surum" role="group" aria-label="Sürüm / Version">
+      <button type="button" data-s="en"><svg viewBox="-84 -84 168 168" aria-hidden="true"></svg><b><span lang="tr">Ana sürüm</span><span lang="en">Main version</span></b><small><span lang="tr">4 İngilizce kelime</span><span lang="en">4 English words</span></small></button>
+      <button type="button" data-s="de"><svg viewBox="-84 -84 168 168" aria-hidden="true"></svg><b><span lang="tr">Almanca</span><span lang="en">German</span></b><small><span lang="tr">El + ayakkabı = eldiven</span><span lang="en">Hand + shoe = glove</span></small></button>
+      <button type="button" data-s="ja"><svg viewBox="-84 -84 168 168" aria-hidden="true"></svg><b><span lang="tr">Japonca</span><span lang="en">Japanese</span></b><small><span lang="tr">Resim yazıya dönüşüyor</span><span lang="en">Pictures become writing</span></small></button>
+      <button type="button" data-s="kisa"><svg viewBox="-84 -84 168 168" aria-hidden="true"></svg><b><span lang="tr">Kısa</span><span lang="en">Short</span></b><small><span lang="tr">2 kelime, açık soru</span><span lang="en">2 words, open question</span></small></button>
+    </div>
+    <div class="sinav" aria-live="polite">
+      <p data-n="en"><span lang="tr">Ölçü bu sürüm; öteki üçü onunla karşılaştırılır. Yanlış ikili birleşmiyor, oyuncu duraklarsa el yol gösteriyor.</span><span lang="en">This is the baseline the other three are measured against. Wrong pairs don’t merge, and a hand shows the way when the player pauses.</span></p>
+      <p data-n="de"><span lang="tr">Aynı oyun, başka dil. Almancada eldiven “el ayakkabısı”, musluk “su horozu” demek. Bu tuhaf karşılıklar oyuncuyu sonuna kadar tutuyor mu, onu sınıyor.</span><span lang="en">Same game, another language. In German a glove is a “hand shoe” and a tap is a “water rooster”. It tests whether the odd literal meanings keep people playing to the end.</span></p>
+      <p data-n="ja"><span lang="tr">Resim, yazının kendisine dönüşüyor: iki ağaç yan yana gelince 林, yani koru. “Az önce Japonca okudum” duygusu uygulamayı merak ettiriyor mu, onu sınıyor.</span><span lang="en">The picture turns into the character itself: two trees side by side make 林, a grove. It tests whether “I just read Japanese” makes people want the app.</span></p>
+      <p data-n="kisa"><span lang="tr">Görünüşü ana sürümle aynı, yalnız uzunluğu ve bitişi farklı. Oyun iki kelimede kesiliyor, son sorunun cevabı uygulamada kalıyor.</span><span lang="en">It looks like the main version; only the length and the ending differ. Play stops after two words and the last answer stays in the app.</span></p>
+    </div>
+    <div class="olcum" id="olcum">
+      <p lang="tr">Oynadıkça AppLovin’e giden ölçümler</p><p lang="en">What AppLovin measures as you play</p>
+      <ul>
+        <li data-o="DISPLAYED"><span lang="tr">Açıldı</span><span lang="en">Shown</span></li>
+        <li data-o="CHALLENGE_STARTED"><span lang="tr">İlk dokunuş</span><span lang="en">First touch</span></li>
+        <li data-o="CHALLENGE_PASS_25"><span lang="tr">%25</span><span lang="en">25%</span></li>
+        <li data-o="CHALLENGE_PASS_50"><span lang="tr">%50</span><span lang="en">50%</span></li>
+        <li data-o="CHALLENGE_PASS_75"><span lang="tr">%75</span><span lang="en">75%</span></li>
+        <li data-o="CHALLENGE_SOLVED"><span lang="tr">Bitti</span><span lang="en">Finished</span></li>
+        <li data-o="ENDCARD_SHOWN"><span lang="tr">Son ekran</span><span lang="en">End card</span></li>
+        <li data-o="CTA_CLICKED"><span lang="tr">Mağaza</span><span lang="en">Store</span></li>
+      </ul>
+      <p class="yok"><span lang="tr">Kısa sürümde ölçüm yok: AppLovin üçten az adımlı reklamda istemiyor.</span><span lang="en">The short version sends no measurements: AppLovin asks for none below three steps.</span></p>
+    </div>
+  </div>
+</div></header>
+
+<main class="alt"><div>
+  <section>
+    <h2><span lang="tr">En büyük dosya <span class="enb">54</span> KB</span><span lang="en">The largest file is <span class="enb">54</span> KB</span></h2>
+    <p lang="tr">Saniyede 1 megabit veren zayıf bir bağlantıda bile yaklaşık yarım saniyede iner. Çubuklar, seçili sürümün ağın sınırından ne kadarını kullandığını gösteriyor.</p>
+    <p lang="en">Even a weak 1 megabit connection loads it in about half a second. The bars show how much of each network’s limit the selected version uses.</p>
+    <ul class="boy" id="boy"></ul>
+  </section>
+  <section>
+    <h2><span lang="tr">40 denemenin 40’ı geçti</span><span lang="en">40 out of 40 test runs passed</span></h2>
+    <p lang="tr">Yirmi dosyanın her biri, dikey ve yatay, taklit bir reklam penceresinde baştan sona oynandı. Her birinde şunlara bakıldı:</p>
+    <p lang="en">Each of the twenty files was played from start to finish, portrait and landscape, in a simulated ad window. Every run checked that:</p>
+    <ul class="bak">
+      <li><span lang="tr">İlk dokunuştan önce ses çıkmıyor.</span><span lang="en">There is no sound before the first touch.</span></li>
+      <li><span lang="tr">Reklam ekrandan çıkınca oyun da ses de duruyor.</span><span lang="en">Game and sound pause when the ad leaves the screen.</span></li>
+      <li><span lang="tr">Mağaza yalnız düğmeyle ve bir kez açılıyor.</span><span lang="en">The store opens only from the button, and only once.</span></li>
+      <li><span lang="tr">AppLovin ve Unity’de pencere görünmeden başlamıyor.</span><span lang="en">On AppLovin and Unity it waits until the window is visible.</span></li>
+      <li><span lang="tr">Reklamın kodu dışarıya istek göndermiyor.</span><span lang="en">The ad’s own code makes no outside requests.</span></li>
+    </ul>
+    <p class="sira"><span lang="tr">Henüz denenmedi: gerçek telefon ve ağların kendi önizleme araçları.</span><span lang="en">Not tested yet: real phones and the networks’ own preview tools.</span></p>
+  </section>
+  <p class="dip"><span lang="tr">Bitişik uydurma bir uygulama. Resimler, harfler ve sesler bu örnek için yapıldı; içinde hazır görsel, yazı tipi ya da ses dosyası yok.</span><span lang="en">Bitişik is a made-up app. The pictures, lettering and sounds were made for this sample; there are no stock images, fonts or audio files in it.</span></p>
+</div></main>
+
+<script src="reklam.js"></script>
+<script src="olculer.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), html = document.documentElement, govde = document.body;
+  const hepsi = (secici, f) => document.querySelectorAll(secici).forEach(f);
+  let oyun = null, surum = 'en', ekranda = true, sessiz = false, saat = 0;
+
+  // Başlık reklamın kendi harfleriyle çizilir, metni HTML'deki satırlardan gelir.
+  hepsi('h1>span', s => {
+    const satir = s.innerHTML.split('<br>'), boy = 46, en = Math.max(...satir.map(m => yaziEni(m, boy))) + 10;
+    s.innerHTML = `<svg preserveAspectRatio="xMinYMid" viewBox="-5 -44 ${en.toFixed(0)} ${satir.length * 54}" role="img" aria-label="${satir.join(' ')}">` +
+      satir.map((m, i) => `<g transform="translate(${(yaziEni(m, boy) / 2).toFixed(1)} ${i * 54})">${yazi(m, { boy, renk: 'currentColor', kalin: 15 })}</g>`).join('') + '</svg>';
+  });
+  const RESMI = { en: cikartma('butterfly'), de: cikartma('glove'), ja: `<circle r="74" fill="#fff"/><g transform="translate(0 36)">${yazi('森', { boy: 96, kalin: 9 })}</g>`, kisa: `<g transform="scale(1.48)">${RESIM.soru()}</g>` };
+  hepsi('#surum button', b => { b.querySelector('svg').innerHTML = RESMI[b.dataset.s]; b.onclick = () => { surum = b.dataset.s; ciz(); kur(); }; });
+
+  // Işıklar AppLovin paketindeki ölçüm kodunun gönderdiği olaylarla yanar, ayrı bir taklit değil.
+  window.ALPlayableAnalytics = { trackEvent: o => hepsi(`#olcum [data-o=${o}]`, li => li.classList.add('var')) };
+  function magaza() { $('bilgi').hidden = false; clearTimeout(saat); saat = setTimeout(() => { $('bilgi').hidden = true; }, 7000); }
+  function kur() {
+    if (oyun) oyun.kapat();
+    $('bilgi').hidden = true; hepsi('#olcum .var', li => li.classList.remove('var'));
+    const paket = PAKETLER[surum];
+    AG.adim = paket.tarif.length; AG.giden = null;
+    oyun = new Oyun($('oyun'), paket, { dil: html.lang, ag: { magaza, olay: (ad, d) => AG.olay(ad, d) } });
+    oyun.basla(); gor();
+  }
+  function gor() { if (ekranda && !document.hidden) oyun.devam(); else oyun.dur(); }
+
+  function ciz() {
+    govde.dataset.s = surum;
+    document.title = html.lang === 'tr' ? 'Oynanabilir reklam örneği: Birleştir, kelime çıksın' : 'Playable ad sample: Put them together, get a new word';
+    hepsi('#surum button', b => b.setAttribute('aria-pressed', b.dataset.s === surum));
+    for (const d of ['tr', 'en']) $('dil-' + d).setAttribute('aria-pressed', html.lang === d);
+    const yan = $('sahne').classList.contains('yan');
+    $('dikey').setAttribute('aria-pressed', !yan); $('yatay').setAttribute('aria-pressed', yan);
+    $('ses').setAttribute('aria-pressed', sessiz);
+    $('boy').innerHTML = OLCULER.filter(r => r.paket === surum).map(r =>
+      `<li><b>${r.ag}<small>${r.tur.toUpperCase()}</small></b><span>${Math.round(r.boyut / 1024)} KB / ${r.sinir / 1048576} MB</span><i style="--y:${(r.boyut / r.sinir * 100).toFixed(2)}%"></i></li>`).join('');
+  }
+  hepsi('.enb', s => { s.textContent = Math.round(Math.max(...OLCULER.map(r => r.boyut)) / 1024); });
+
+  for (const d of ['tr', 'en']) $('dil-' + d).onclick = () => { html.lang = d; ciz(); kur(); };
+  $('dikey').onclick = () => { $('sahne').classList.remove('yan'); ciz(); };
+  $('yatay').onclick = () => { $('sahne').classList.add('yan'); ciz(); };
+  $('bastan').onclick = $('yine').onclick = kur;
+  $('ses').onclick = () => { sessiz = !sessiz; Ses.ayar(sessiz ? 0 : 1); ciz(); };
+
+  // Telefonda reklam gerçek hayattaki gibi tam ekran oynanır; sayfadaki küçük hali yalnız önizlemedir.
+  const tam = v => { html.classList.toggle('tam', v); kur(); $(v ? 'kapat' : 'oyna').focus(); };
+  $('oyna').onclick = () => tam(true);
+  $('kapat').onclick = () => tam(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && html.classList.contains('tam')) tam(false); });
+
+  const goz = new IntersectionObserver(l => { ekranda = l[l.length - 1].isIntersecting; gor(); }, { threshold: .15 });
+  document.addEventListener('visibilitychange', gor);
+  ciz(); kur(); goz.observe($('telefon'));
+}
+</script>
+</body>
+</html>

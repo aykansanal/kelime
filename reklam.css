@@ -1,0 +1,54 @@
+/* yap.py çıktısı, elle düzenleme; kaynağı kaynak/ klasöründe. */
+/* --u: bir tasarım biriminin piksel karşılığı, oyun ölçünce yazar. */
+.oyun{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:var(--z0);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.oyun div,.oyun i,.oyun span,.oyun svg,.oyun button{position:absolute;left:0;top:0;margin:0}
+.oyun svg{overflow:visible;pointer-events:none;display:block}
+.oyun .zemin{width:100%;height:100%}
+.oyun .zemin i{left:50%;top:47%;border-radius:50%;transform:translate(-50%,-50%)}
+.oyun .zemin i:first-child{width:calc(500*var(--u));height:calc(500*var(--u));background:var(--z1)}
+.oyun .zemin i:last-child{width:calc(340*var(--u));height:calc(340*var(--u));background:var(--z2)}
+.oyun .isin,.oyun .el{opacity:0}
+.oyun .golge{background:#10263a;opacity:.13;border-radius:50%;width:calc(88*var(--u));height:calc(13*var(--u));left:calc(-44*var(--u));top:calc(66*var(--u))}
+.oyun .yuva b{position:absolute;left:calc(-27*var(--u));top:calc(-27*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;background:rgba(255,255,255,.5)}
+.oyun .dolu svg{opacity:0}
+.oyun .kelime,.oyun .soz{pointer-events:none}
+.oyun .soz{transition:opacity .15s}
+.oyun .masa{z-index:0}
+.oyun .soz>svg{animation:gir .35s cubic-bezier(.3,1.5,.5,1) both}
+.oyun .alt{opacity:0;top:calc(36*var(--u))}
+.oyun .alt.acik{opacity:1;transition:opacity .25s}
+.oyun button{border:0;padding:0;border-radius:calc(20*var(--u));cursor:pointer;touch-action:manipulation;background:#e8440a;box-shadow:0 calc(5*var(--u)) 0 #a82f05}
+.oyun button span{left:50%;top:50%}
+.oyun .mini{background:#fff;box-shadow:0 calc(3*var(--u)) 0 rgba(16,38,58,.18);opacity:0;visibility:hidden;transition:opacity .25s}
+.oyun .mini.acik{opacity:1;visibility:visible}
+.oyun .son{width:100%;height:100%;opacity:0;visibility:hidden}
+.oyun.bitti .son{opacity:1;visibility:visible}
+.oyun.bitti .mini,.oyun.bitti .soz,.oyun.bitti .raf{opacity:0;visibility:hidden}
+.oyun.bitti .baslik>svg,.oyun.bitti .isaret>svg,.oyun.bitti .marka>svg{animation:gir .45s cubic-bezier(.3,1.5,.5,1) both}
+.oyun.bitti .marka>svg,.oyun.bitti .isaret>svg{animation-delay:.35s}
+.oyun.bitti .dugme{animation:gir .45s .5s cubic-bezier(.3,1.5,.5,1) both,nabiz 1.5s 1.1s ease-in-out infinite}
+.oyun .dugme.cagir{animation:cagir .5s}
+.oyun .dal{fill:none;stroke:#8a5a34;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.oyun .harf .dal{stroke:#10263a}
+.oyun .kenar .dal,.oyun .harf .kenar .dal{stroke:#fff}
+.oyun .yaprak{transform-box:fill-box;transform-origin:50% 62%;transition:transform .38s cubic-bezier(.6,-.2,.8,.4)}
+.oyun .harf .yaprak{transform:scale(0)}
+.oyun .goz,.oyun .titre,.oyun .titresik,.oyun .patla{transform-box:fill-box;transform-origin:50% 50%}
+.oyun .goz{animation:kirp 3.7s infinite}
+.oyun .kenar .goz{animation:none}
+.oyun .cirp{animation:cirp .32s ease-in-out infinite alternate}
+.oyun .titre{animation:titre .09s linear infinite alternate}
+.oyun .titresik{transform-origin:50% 90%;animation:titresik .5s ease-in-out infinite alternate}
+.oyun .patla{animation:patla 1.1s ease-out infinite}
+.oyun .yagmur{animation:yagmur .9s ease-in infinite}
+.oyun .kenar .yagmur{animation:none}
+.oyun.duruyor *{animation-play-state:paused!important}
+@keyframes gir{from{transform:scale(.4);opacity:0}60%{opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes nabiz{50%{transform:scale(1.055)}}
+@keyframes cagir{30%{transform:scale(1.14) rotate(-2deg)}60%{transform:scale(.97) rotate(1.5deg)}}
+@keyframes kirp{0%,93%,100%{transform:none}96.5%{transform:scaleY(.1)}}
+@keyframes cirp{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
+@keyframes titre{from{transform:scaleY(1)}to{transform:scaleY(.82)}}
+@keyframes titresik{from{transform:scale(1,1)}to{transform:scale(.95,1.06)}}
+@keyframes patla{0%{transform:scale(.72)}35%,100%{transform:scale(1)}}
+@keyframes yagmur{0%{transform:translateY(-7px);opacity:.2}40%{opacity:1}100%{transform:translateY(6px);opacity:.1}}
