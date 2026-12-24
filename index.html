@@ -116,6 +116,14 @@ body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:bl
 @media(min-width:1040px){
   .yan .duzen{grid-template:"giris sag" auto "secim sag" 1fr/minmax(0,1fr) minmax(0,1.5fr)}.yan .sag{align-self:center}
 }
+/* iOS 17.5'ten eski Safari light-dark() bilmez: açık renkler elle verilir. */
+@supports not (color:light-dark(#fff,#000)){
+:root{color-scheme:light;--murekkep:#10263a;--ters:#fff;--kart:#fff}
+body{--g0:#7ed3f4;--g1:#98defa;--g2:#bdebfb}
+body[data-s=de]{--g0:#ffcf5c;--g1:#ffda80;--g2:#ffe7ac}
+body[data-s=ja]{--g0:#ffb9c8;--g1:#ffcad6;--g2:#ffdfe6}
+.alt{background:#10263a}
+}
 </style>
 <script>if (!/^tr/i.test(navigator.language || '')) document.documentElement.lang = 'en';</script>
 </head>
