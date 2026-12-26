@@ -363,7 +363,7 @@ class Oyun {
     this.esya = sira.map((e, i) => {
       const [x, y] = this.evYeri(i, n);
       if (!e) {
-        e = this.ekle(liste[i], x, y - 26); e.s = 0; e.hs = 0;
+        e = this.ekle(liste[i], x, y - 26, 0); e.hs = 0;
         const no = yeni++;
         this.canlandir(.01, () => {}, { gecik: .05 + no * .1 }).then(() => { e.hs = 1; e.hy = this.evYeri(i, n)[1]; Ses.geldi(no); });
       } else e.hs = 1;
@@ -373,17 +373,19 @@ class Oyun {
     await this.bekle(.12 + yeni * .1);
   }
 
-  ekle(ad, x, y, etiketli = true) {
+  // Öğe yaratıldığı anda yerine konur: kare işlevinden sonra eklenen öğe, bir sonraki kareyi beklerse sol üst köşede bir an parlar.
+  ekle(ad, x, y, s, etiketli = true) {
     const el = oge('esya', '<div class="golge"></div>', this.$.masa), ciz = oge('ciz', resimKutu(ad), el);
     el.setAttribute('data-ad', ad);
-    const e = { ad, el, ciz, golge: el.firstChild, x, y, hx: x, hy: y, vx: 0, vy: 0, s: 1, hs: 1, vs: 0, r: 0, sars: 0, sonuk: 0, son: 0, faz: Math.random() * 6 };
-    if (etiketli) this.etiketle(e);
+    const e = { ad, el, ciz, golge: el.firstChild, x, y, hx: x, hy: y, vx: 0, vy: 0, s, hs: 1, vs: 0, r: 0, sars: 0, sonuk: 0, son: 0, faz: Math.random() * 6 };
+    if (etiketli) this.etiketle(e); else this.ciz(e, 0);
     return e;
   }
   etiketle(e, boy) {
     const metin = this.p.ad && this.p.ad[e.ad] || e.ad, kanji = HARF[metin[0]][0] === 'k';
     if (e.etiket) e.el.removeChild(e.etiket);
     e.etiket = oge('etiket', yaziKutu(metin, { boy: boy || (kanji ? 36 : 28), dis: 8 }), e.el);
+    this.ciz(e, 0);
   }
   sil(e) { if (e.el.parentNode) e.el.parentNode.removeChild(e.el); const i = this.esya.indexOf(e); if (i >= 0) this.esya.splice(i, 1); }
 
@@ -397,7 +399,7 @@ class Oyun {
 
   async kutla(a, b, t, i) {
     const ad = t[2], A = { x: a.x, y: a.y }, B = { x: b.x, y: b.y }, M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
-    const orta = () => ({ x: this.orta.x, y: this.orta.y - 16 });
+    const orta = () => ({ x: this.orta.x, y: this.orta.y - (this.yatay && this.p.alt ? 50 : 16) });   // yatayda anlam satırına mağaza düğmesinin üstünde yer açılır
     a.oto = b.oto = true;
     for (const o of this.esya) if (o !== a && o !== b) { o.sonuk = 1; o.hs = .72; }
     a.el.removeChild(a.etiket); b.el.removeChild(b.etiket); a.etiket = b.etiket = null;
@@ -407,7 +409,7 @@ class Oyun {
     this.sil(a); this.sil(b);
     Ses.carp(i);
     this.patlat(M.x, M.y, 20);
-    const e = this.ekle(ad, M.x, M.y, false); e.oto = true; e.s = .2; e.golge.style.display = 'none'; this.esya.push(e);
+    const e = this.ekle(ad, M.x, M.y, .2, false); e.oto = true; e.golge.style.display = 'none'; this.esya.push(e);
     this.canlandir(.7, (k, ham) => { const o = orta(); this.koy(this.$.isin, o.x, o.y, .3 + k * .95, ham * 26); this.$.isin.style.opacity = (.75 * Math.sin(Math.min(1, ham * 1.15) * Math.PI)).toFixed(3); });
     this.canlandir(.44, k => { const o = orta(); e.x = karis(M.x, o.x, k); e.y = karis(M.y, o.y, k); e.s = karis(.2, 1.3, k); }, { egri: yayli });
     await this.canlandir(.42, sozcuk, { egri: yayli });
@@ -442,7 +444,7 @@ class Oyun {
   async rafa(e, i) {
     let u = e;
     if (this.p.kalan && this.p.kalan.includes(e.ad)) {
-      u = this.ekle(e.ad, e.x, e.y, false); u.s = e.s;
+      u = this.ekle(e.ad, e.x, e.y, e.s, false);
       e.el.classList.remove('harf'); e.oto = false; e.hs = 1; e.golge.style.display = ''; this.etiketle(e);
     } else { const j = this.esya.indexOf(e); if (j >= 0) this.esya.splice(j, 1); }
     u.oto = true; u.no = i; u.golge.style.display = 'none'; u.el.classList.remove('harf'); this.bulunan.push(u);
@@ -461,6 +463,7 @@ class Oyun {
   uymadi(a, b) {
     this.yanlis++; this.bos = 0; a.sars = b.sars = .45; a.hs = 1; Ses.yanlis();
     const q = oge('', svgKutu(-52, -52, 104, 104, RESIM.soru()), this.$.efekt), x = (b.x + a.x) / 2, y = Math.min(a.y, b.y) - 30;
+    this.koy(q, x, y, .001);
     this.canlandir(.75, (k, h) => { this.koy(q, x, y - h * 16, h < .25 ? yayli(h * 4) * .8 : h > .8 ? (1 - h) * 4 : .8); }).then(() => { if (q.parentNode) q.parentNode.removeChild(q); });
   }
 
@@ -471,7 +474,7 @@ class Oyun {
       for (const e of this.bulunan) this.sil(e);
       this.bulunan = s.map((ad, i) => {
         const j = this.esya.findIndex(e => e.ad === ad);
-        let e; if (j >= 0) e = this.esya.splice(j, 1)[0]; else { const [x, y] = this.sonYeri(i); e = this.ekle(ad, x, y, ad !== 'soru'); e.s = 0; }
+        let e; if (j >= 0) e = this.esya.splice(j, 1)[0]; else { const [x, y] = this.sonYeri(i); e = this.ekle(ad, x, y, 0, ad !== 'soru'); }
         return e;
       });
     }
@@ -586,7 +589,7 @@ class Oyun {
     let x = e.x;
     if (e.sars > 0) { e.sars -= dt; x += Math.sin(e.sars * 46) * 9 * Math.max(0, e.sars) * 2; }
     this.koy(e.el, x, e.y);
-    e.son = karis(e.son, e.sonuk, 1 - Math.exp(-12 * dt)); e.el.style.opacity = (1 - e.son * .72).toFixed(2);
+    e.son = karis(e.son, e.sonuk, 1 - Math.exp(-12 * dt)); e.el.style.opacity = (1 - e.son).toFixed(2);
     e.el.style.zIndex = tutuk ? 5 : e.oto ? 4 : '';
     const s = Math.max(.001, e.s);
     e.ciz.style.transform = `translateY(${(sal * 2.4 * s * this.u).toFixed(2)}px) rotate(${(e.r + sal * 1.7).toFixed(2)}deg) scale(${s.toFixed(3)})`;
@@ -619,7 +622,7 @@ class Oyun {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, v = (130 + Math.random() * 250) * guc, b = 6 + Math.random() * 7, e = document.createElement('i');
       e.style.cssText = `width:${br(b)};height:${br(b * (i % 3 ? .55 : 1))};border-radius:${i % 3 ? br(2) : '50%'};background:${KONFETI[i % KONFETI.length]}`;
-      this.$.efekt.appendChild(e);
+      this.$.efekt.appendChild(e); this.koy(e, x, y, 1, a * 60);
       this.zerre.push({ e, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 150 * guc, r: a * 60, vr: (Math.random() - .5) * 900, t: 0, omur: .7 + Math.random() * .5 });
     }
   }

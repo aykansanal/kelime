@@ -70,6 +70,8 @@ body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:bl
 .tus>button{background:var(--kart);border-radius:22px}
 .tus>[aria-pressed=true]{background:var(--murekkep);color:var(--ters)}
 .oyna,.kapat,.cevir{display:none}
+/* Oyun kendi stiliyle gelir (reklam.css); sayfanın düğme kuralı onun düğmelerini büyütmesin. Sınıf adları da çakışmamalı: sayfa_dene.py ikisini karşılaştırır. */
+#oyun button{min-height:0}
 .bilgi{position:absolute;z-index:4;left:50%;top:34px;width:min(320px,calc(100% - 24px));transform:translateX(-50%);padding:14px;border-radius:20px;background:#fff;color:#10263a;box-shadow:0 8px 24px rgba(8,24,38,.3);font-size:15px;line-height:1.35}
 .bilgi button{display:block;margin-top:10px;width:100%;border-radius:22px;background:#10263a;color:#fff}
 .yan .duzen{grid-template:"giris" auto "sag" auto "secim" auto/minmax(0,1fr)}
@@ -77,9 +79,9 @@ body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:bl
 .yan .ekran{aspect-ratio:844/390}.yan .ekran::after{left:18px;top:50%;margin:-5px 0 0}
 .yan .bilgi{top:12px}
 
-.alt{background:light-dark(#10263a,#06141d);color:#eef8ff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.alt>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
-.alt h2~p:not(.sira){margin-top:10px;max-width:34em}
+.asagi{background:light-dark(#10263a,#06141d);color:#eef8ff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.asagi>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
+.asagi h2~p:not(.sira){margin-top:10px;max-width:34em}
 .boy{margin-top:22px;display:grid;gap:14px}
 .boy li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
 .boy b small{font-size:14px;font-weight:600;opacity:.75;margin-inline-start:8px}
@@ -96,16 +98,26 @@ body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:bl
   .surum button{grid-template-columns:38px minmax(0,1fr);column-gap:8px}
   .surum svg{width:38px;height:38px;grid-row:auto}.surum b{align-self:center}.surum small{grid-column:1/-1;margin-top:4px}
 }
+/* Telefonda başlık, oyun ve "Oyna" ilk ekrana birlikte sığar, açıklama oyunun altına iner. vh satırları svh bilmeyen eski tarayıcı için. */
 @media(max-width:639px),(max-width:959px) and (max-height:500px){
-  .duzen,.yan .duzen{grid-template:"giris" auto "sag" auto "secim" auto/minmax(0,1fr)}
-  .alt>div{grid-template-columns:minmax(0,1fr)}
+  .duzen,.yan .duzen{row-gap:16px;grid-template:"ust" auto "ad" auto "sag" auto "not" auto "secim" auto/minmax(0,1fr)}
+  .giris{display:contents}.ust,h1,.giris>p{position:relative;z-index:1;margin:0}
+  .ust{grid-area:ust}h1{grid-area:ad}.giris>p{grid-area:not}
+  .asagi>div{grid-template-columns:minmax(0,1fr)}
   .telefon{padding:0;max-width:440px;border-radius:32px;background:none;box-shadow:0 14px 34px rgba(8,24,38,.24)}
   .telefon::before,.telefon::after,.ekran::after{display:none}
-  .ekran,.yan .ekran{border-radius:32px;aspect-ratio:360/550}
+  .ekran,.yan .ekran{border-radius:32px;aspect-ratio:auto;height:clamp(320px,100vh - 290px,550px);height:clamp(320px,100svh - 208px,550px)}
   .tus{display:none}
   .cevir{display:block;margin-top:12px;text-align:center;font-size:15px}
-  .oyna{display:grid;place-items:end center;position:absolute;z-index:4;inset:0;width:100%;padding:0 0 15px;background:none}
-  .oyna>span{padding:8px 38px;border-radius:24px;background:#e8440a;color:#fff;font-size:20px;box-shadow:0 5px 0 #a82f05}
+  .oyna{display:grid;place-items:end center;position:absolute;z-index:4;inset:0;width:100%;padding:0 0 10px;background:none;touch-action:pan-y}
+  .oyna>span{padding:4px 38px;border-radius:24px;background:#e8440a;color:#fff;font-size:20px;box-shadow:0 5px 0 #a82f05}
+}
+@media(max-width:959px) and (max-height:500px){
+  .duzen,.yan .duzen{grid-template:"ust sag" auto "ad sag" auto "not sag" 1fr "secim secim" auto/minmax(0,1fr) auto}
+  .ekran,.yan .ekran{height:calc(100vh - 56px);height:calc(100svh - 32px);aspect-ratio:360/550}
+  .cevir{display:none}.oyna>span{padding:2px 28px;font-size:17px}
+}
+@media(max-width:639px),(max-width:959px) and (max-height:500px){
   .tam{overflow:hidden}.tam .sag{z-index:9}
   .tam .telefon{position:fixed;z-index:20;inset:0;max-width:none;border-radius:0}
   .tam .ekran{height:100%;aspect-ratio:auto;border-radius:0}
@@ -122,7 +134,7 @@ body[data-s=kisa] .olcum>*{display:none}body[data-s=kisa] .olcum>.yok{display:bl
 body{--g0:#7ed3f4;--g1:#98defa;--g2:#bdebfb}
 body[data-s=de]{--g0:#ffcf5c;--g1:#ffda80;--g2:#ffe7ac}
 body[data-s=ja]{--g0:#ffb9c8;--g1:#ffcad6;--g2:#ffdfe6}
-.alt{background:#10263a}
+.asagi{background:#10263a}
 }
 </style>
 <script>if (!/^tr/i.test(navigator.language || '')) document.documentElement.lang = 'en';</script>
@@ -187,7 +199,7 @@ body[data-s=ja]{--g0:#ffb9c8;--g1:#ffcad6;--g2:#ffdfe6}
   </div>
 </div></header>
 
-<main class="alt"><div>
+<main class="asagi"><div>
   <section>
     <h2><span lang="tr">En büyük dosya <span class="enb">54</span> KB</span><span lang="en">The largest file is <span class="enb">54</span> KB</span></h2>
     <p lang="tr">Saniyede 1 megabit veren zayıf bir bağlantıda bile yaklaşık yarım saniyede iner. Çubuklar, seçili sürümün ağın sınırından ne kadarını kullandığını gösteriyor.</p>
@@ -260,8 +272,17 @@ body[data-s=ja]{--g0:#ffb9c8;--g1:#ffcad6;--g2:#ffdfe6}
   $('ses').onclick = () => { sessiz = !sessiz; Ses.ayar(sessiz ? 0 : 1); ciz(); };
 
   // Telefonda reklam gerçek hayattaki gibi tam ekran oynanır; sayfadaki küçük hali yalnız önizlemedir.
-  const tam = v => { html.classList.toggle('tam', v); kur(); $(v ? 'kapat' : 'oyna').focus(); };
+  // Kapatınca oyun baştan kurulur; oynarken yanan ölçümler yanık kalır, yoksa telefonda bu satırın dolduğu hiç görülmez.
+  const tam = v => {
+    const yanan = v ? [] : [...document.querySelectorAll('#olcum .var')];
+    html.classList.toggle('tam', v); kur(); yanan.forEach(li => li.classList.add('var')); $(v ? 'kapat' : 'oyna').focus();
+  };
   $('oyna').onclick = () => tam(true);
+  // Önizlemedeki el sürüklemeyi gösterir, o yüzden yana sürüklemek de oyunu açar. Yukarı aşağı kaydırmak sayfanındır.
+  let bas = null;
+  $('oyna').onpointerdown = e => { bas = e; };
+  $('oyna').onpointermove = e => { if (bas && Math.abs(e.clientX - bas.clientX) > Math.max(14, Math.abs(e.clientY - bas.clientY))) { bas = null; tam(true); } };
+  $('oyna').onpointerup = $('oyna').onpointercancel = () => { bas = null; };
   $('kapat').onclick = () => tam(false);
   addEventListener('keydown', e => { if (e.key === 'Escape' && html.classList.contains('tam')) tam(false); });
 
